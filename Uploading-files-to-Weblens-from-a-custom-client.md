@@ -1,4 +1,4 @@
-Uploading files in Weblens may seem a bit cumbersome at first, but this system allows for effecient parallell streaming of files to the server. Lets take a look at how you could upload a file, with some example python along the way.
+Uploading files in Weblens may seem a bit cumbersome at first, but this system allows for efficient parallel streaming of files to the server. Let’s take a look at how you could upload a file, with some example python along the way.
 
 ## Step 1: [Create an upload](https://weblens.app/docs/index.html#/Files/StartUpload)
   Call POST /upload. This starts an upload task listening for your uploads. This allows you to efficiently stream a bunch of files in parallel. This will return you an uploadId
