@@ -1,7 +1,7 @@
-Uploading files in Weblens may seem a bit cumbersome at first, but this system allows for efficient parallel streaming of files to the server. Let’s take a look at how you could upload a file, with some example python along the way.
+Uploading files in Weblens may seem cumbersome at first, but this system allows for efficient parallel streaming of files to the server. Follow these steps to upload a file using Python.
 
 ## Step 1: [Create an upload](https://weblens.app/docs/index.html#/Files/StartUpload)
-  Call POST /upload. This starts an upload task listening for your uploads. This allows you to efficiently stream a bunch of files in parallel. This will return you an uploadId
+Call `POST /upload` to start an upload task that will listen for your uploads. This allows you to efficiently stream multiple files in parallel. The response will include an uploadId.
 
 ```python
 # Setup some constant values
@@ -32,9 +32,7 @@ upload_id = start_upload_res.json()["uploadId"]
 ```
 
 ## Step 2: [Add a file to the upload task](https://weblens.app/docs/index.html#/Files/AddFilesToUpload)
-  Call `POST /upload/{uploadId}`, where `{uploadId}` is the id of the task returned by step 1. This is where you will give the file a name, location, etc. This will create an empty file and return you a `fileId`.
-
-⚠️ IMPORTANT ⚠️ Make sure to create all your files before moving on to step 3, if you are uploading multiple files. If you create a file, and immediately fill it with bytes (in step 3), your upload task will conclude and subsequent calls to this step will return 404s
+Call POST `/upload/{uploadId}` to create files within the upload task. This step is where you can define file names, sizes, and locations. Ensure all files are created before proceeding to the next step. This request takes a list of file paramaters, so there is no need to make a request per file you wish to upload.
 
 ```python
 # Create a new file
@@ -66,7 +64,7 @@ file_id = new_file_res.json()["fileIds"][0]
 ```
 
 ## Lastly, step 3: [Upload the data](https://weblens.app/docs/index.html#/Files/UploadFileChunk)
-  Call `PUT /upload/{uploadId}/file/{fileId}` replacing `{uploadId}` and `{fileId}` with their correct values given in previous steps. Make sure you add correct Content-Range headers. Body of this request is bytes. 
+Call PUT /upload/{uploadId}/file/{fileId} to upload the actual file data. Ensure you include the correct Content-Range headers. Chunking is allowed here, so long as your Content-Range header is correct. Chunking is required for files larger than the chunk size specified in step 1. This step requires many requests to be made if you are uploading many files, and therefore can (and is recommended to) be done in parallel.
 
 ```python
 # Get some random data for the file
