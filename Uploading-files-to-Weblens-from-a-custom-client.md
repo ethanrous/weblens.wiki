@@ -64,7 +64,7 @@ file_id = new_file_res.json()["fileIds"][0]
 ```
 
 ## Lastly, step 3: [Upload the data](https://weblens.app/docs/index.html#/Files/UploadFileChunk)
-Call PUT /upload/{uploadId}/file/{fileId} to upload the actual file data. Ensure you include the correct Content-Range headers. Chunking is allowed here, so long as your Content-Range header is correct. Chunking is required for files larger than the chunk size specified in step 1. This step requires many requests to be made if you are uploading many files, and therefore can (and is recommended to) be done in parallel.
+Call `PUT /upload/{uploadId}/file/{fileId}` to upload the actual file data. Ensure you include the correct Content-Range headers. Chunking is allowed here, so long as your Content-Range header is correct. Chunking is required for files larger than the chunk size specified in step 1. This step requires many requests to be made if you are uploading many files, and therefore can (and is recommended to) be done in parallel.
 
 ```python
 # Get some random data for the file
