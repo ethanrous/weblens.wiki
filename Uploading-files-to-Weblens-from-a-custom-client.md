@@ -5,7 +5,7 @@ Uploading files in Weblens may seem a bit cumbersome at first, but this system a
 
 ```python
 # Setup some constant values
-weblens_base_url = "https://my.weblens.net/api"
+weblens_base_url = "https://weblens.mydomain.net/api"
 HOME_ID = "..."
 WL_API_KEY = "..."
 headers = {"Authorization": "Bearer " + WL_API_KEY}
