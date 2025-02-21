@@ -32,7 +32,7 @@ upload_id = start_upload_res.json()["uploadId"]
 ```
 
 ## Step 2: [Add a file to the upload task](https://weblens.app/docs/index.html#/Files/AddFilesToUpload)
-Call POST `/upload/{uploadId}` to create files within the upload task. This step is where you can define file names, sizes, and locations. Ensure all files are created before proceeding to the next step. This request takes a list of file paramaters, so there is no need to make a request per file you wish to upload.
+Call `POST /upload/{uploadId}` to create files within the upload task. This step is where you can define file names, sizes, and locations. Ensure all files are created before proceeding to the next step. This request takes a list of file paramaters, so there is no need to make a request per file you wish to upload.
 
 ```python
 # Create a new file
